@@ -49,6 +49,39 @@ function simulate(cli) {
   return result;
 }
 
+function checkAnalogTrainingLayout(preset, checked, cli, result) {
+  const sticks = 'Place Mode 2 stick overlays';
+  assert.deepEqual(preset.options.map(({ name, checked }) => [name, checked]), [[sticks, false]]);
+  // Zero-based coordinates and reserved character cells on the smaller NTSC canvas.
+  // The two 7 x 5 stick graphics match the dimensions in the 4.5 OSD renderer.
+  const fields = [
+    ['craft_name', 1, 1, 16, 1], ['flymode', 1, 2, 4, 1],
+    ['rssi_dbm', 14, 2, 7, 1], ['link_quality', 22, 2, 7, 1],
+    ['tim_2', 1, 3, 8, 1], ['tim_1', 10, 3, 8, 1],
+    ['disarmed', 11, 5, 8, 1], ['warnings', 8, 6, 12, 1], ['vbat', 1, 11, 7, 1],
+  ];
+  const expected = { osd_units: 'IMPERIAL' };
+  if (checked.includes(sticks)) {
+    fields.push(['stick_overlay_left', 11, 7, 7, 5], ['stick_overlay_right', 21, 7, 7, 5]);
+    expected.osd_stick_overlay_radio_mode = '2';
+  }
+  const occupied = new Set();
+  for (const [field, x, y, width, height] of fields) {
+    const visibility = (field === 'warnings' || field === 'vbat') ? 7 : 1;
+    expected[`osd_${field}_pos`] = String((visibility << 11) | (y << 5) | x);
+    assert(x >= 1 && x + width <= 29 && y >= 1 && y + height <= 12, `${field} crosses the NTSC safe area`);
+    for (let row = y; row < y + height; row++) {
+      for (let col = x; col < x + width; col++) {
+        const cell = row * 30 + col;
+        assert(!occupied.has(cell), `${field} overlaps another training element`);
+        occupied.add(cell);
+      }
+    }
+  }
+  assert.equal(cli.length, Object.keys(expected).length);
+  assert.deepEqual(result.settings, expected);
+}
+
 let scenarios = 0;
 for (const entry of index.presets) {
   const text = readFileSync(entry.fullPath, 'utf8');
@@ -154,6 +187,8 @@ for (const entry of index.presets) {
         const column = (bits) => (bits & 31) | ((bits & 1024) >> 5);
         assert(column(left) < column(right), 'Left stick overlay must be left of the right stick overlay');
         assert.equal((left >> 5) & 31, (right >> 5) & 31, 'Stick overlays must share a row');
+      } else if (name === 'osd/analog-whoop-training.txt') {
+        checkAnalogTrainingLayout(preset, checked, cli, result);
       } else if (name === 'osd/common-osd-timers.txt') {
         assert.equal(cli.length, 2, 'Timer preset must emit only the two timer definitions');
         assert.equal(preset.options.length, 0, 'Common timers have no aircraft-specific options');
@@ -169,6 +204,8 @@ for (const entry of index.presets) {
           'Pavo20 post-flight statistics variant': reference.statistics.pavo,
           'Pavo - add minimum RSSI dBm': reference.statistics.pavoRssiDbm,
           'Helion - current statistics': reference.statistics.helion,
+          // Betaflight 4.5 osd_stats_e: TIMER_2, MIN_BATTERY, MIN_LINK_QUALITY, MIN_RSSI_DBM.
+          'Analog whoop - four training statistics': String((1 << 2) | (1 << 5) | (1 << 17) | (1 << 23)),
         };
         assert(group, 'Statistics choices must be exclusive');
         assert.deepEqual(group.childs.map((option) => option.name), Object.keys(variants));

@@ -146,12 +146,18 @@
       "guitrspaz"
     ],
     "keywords": [
+      "AcroBee65",
+      "analog",
+      "ELRS",
       "fleet",
       "Galileo",
       "GPS",
       "guitrspaz",
+      "NTSC",
+      "PAL",
       "personal",
-      "timers"
+      "timers",
+      "whoop"
     ]
   },
   "presets": [
@@ -211,6 +217,28 @@
       "priority": 0
     },
     {
+      "fullPath": "presets/4.5/osd/analog-whoop-training.txt",
+      "hash": "6d8fd75dd735548787fc985b222527b645a9adebaa4ab46c1b7ef2a7f5ef9566",
+      "title": "guitrspaz - Analog whoop training OSD",
+      "firmware_version": [
+        "4.5"
+      ],
+      "category": "OSD",
+      "status": "EXPERIMENTAL",
+      "author": "guitrspaz",
+      "keywords": [
+        "guitrspaz",
+        "analog",
+        "AcroBee65",
+        "whoop",
+        "ELRS",
+        "NTSC",
+        "PAL"
+      ],
+      "force_options_review": true,
+      "priority": 0
+    },
+    {
       "fullPath": "presets/4.5/osd/common-osd-timers.txt",
       "hash": "95fd58af4d149135a21c8115383e8a03b01aef6815e5159713b01f37b206eb48",
       "title": "guitrspaz - Common OSD timers",
@@ -248,7 +276,7 @@
     },
     {
       "fullPath": "presets/4.5/osd/post-flight-statistics.txt",
-      "hash": "4e641cb1a3da892e621914443dd55243cb192e157b8f1912b2e6558ef42099bf",
+      "hash": "14dc0ce479dec1f30ee8d0be15a1ae8e22cb3aac132ab306b513c010d0d7a86d",
       "title": "guitrspaz - Post-flight statistics",
       "firmware_version": [
         "4.5"

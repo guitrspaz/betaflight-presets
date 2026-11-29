@@ -2,7 +2,7 @@
 
 Small, focused presets for settings reused across a personal fleet. Each preset changes one part of the setup, so OSD preferences, rates, throttle response and switch assignments can be applied separately.
 
-These are **experimental personal presets for Betaflight 4.5.5**. The app groups them under firmware 4.5; compatibility with other versions has not been established. Values were extracted from saved configurations. Offline validation and the completed aircraft configuration checks are recorded below; goggles rendering, flight behavior and the complete Presets-tab workflow remain unverified by these checks.
+These are **experimental personal presets for Betaflight 4.5**. Most values come from saved 4.5.5 fleet configurations. The analog whoop layout and compact statistics are proposed training settings. The validation record below distinguishes offline checks from saved aircraft readbacks.
 
 ## Add the source
 
@@ -21,8 +21,9 @@ Enable the source and search for `guitrspaz`. Include **EXPERIMENTAL** in the st
 | Preset | Changes and options |
 | --- | --- |
 | [HD fleet OSD layout](presets/4.5/osd/hd-fleet-layout.txt) | Imperial units and the saved HD layout, including the GPS PDOP estimate beside satellite count. Selects OSD profile 1 and replaces element positions and visibility across all three OSD profiles. Optional Legacy F6 display variant and exclusive control-link display choices: keep layout, hide DJI transmitter power, or replace ELRS transmitter power with live RSSI dBm. Requires an already working 53 × 20 HD MSP DisplayPort setup. |
+| [Analog whoop training OSD](presets/4.5/osd/analog-whoop-training.txt) | For a working analog ELRS setup on profile 1. Places the flight mode, craft name, control-link readings, timers, disarmed status, warnings and aircraft voltage within the NTSC safe area. Optional Mode 2 stick overlays. |
 | [Common OSD timers](presets/4.5/osd/common-osd-timers.txt) | Timer 1: power-on time with a 10-minute visual alarm. Timer 2: total armed time since power-on, accumulating across rearming, with no timer alarm. Both use minutes:seconds. Positions and visibility remain unchanged. |
-| [Post-flight statistics](presets/4.5/osd/post-flight-statistics.txt) | Mutually exclusive choices: saved base (F5/F6/FlyLens85, default), saved Pavo20 (also matches Pavo20-Pro), Pavo with added minimum RSSI dBm, or saved Helion. Each enables average cell voltage. Helion preserves its minimum link quality, RSSI dBm, signal-to-noise and Blackbox fields. |
+| [Post-flight statistics](presets/4.5/osd/post-flight-statistics.txt) | Mutually exclusive choices: saved base (F5/F6/FlyLens85, default), saved Pavo20 (also matches Pavo20-Pro), Pavo with added minimum RSSI dBm, saved Helion, or four analog training statistics. Each enables average cell voltage. Helion preserves its minimum link quality, RSSI dBm, signal-to-noise and Blackbox fields. |
 | [GPS — enable Galileo](presets/4.5/gps/enable-galileo.txt) | Enables only the Galileo setting. Requires an already working, Galileo-capable UBLOX GPS with Auto Config enabled. |
 | [Actual fleet rates](presets/4.5/rates/actual-fleet-rates.txt) | Roll/pitch/yaw center sensitivity 190/190/200 degrees/second, maximum rates 720/720/630 degrees/second and expo 0.54/0.54/0.56. Existing rate caps still apply. |
 | [Throttle curve](presets/4.5/other/throttle-mid-expo.txt) | Midpoint 0.50 and expo 0.35. |
@@ -73,17 +74,30 @@ All six saved aircraft already match Common OSD timers and have show-PDOP enable
 
 Galileo is already ON in the saved Helion, F5, F6 and Pavo20 configurations. FlyLens85 was changed to ON and its saved FC setting verified on 2026-11-15; module acceptance and outdoor improvement remain unverified. The Pavo20-Pro snapshot has GPS disabled and no Rescue switch assignment. Revisit its recipe after GPS installation and configuration, using a fresh backup.
 
-AcroBee65 has no recipe in this HD table. Its firmware, factory backup and analog OSD layout need checking before adding compatible presets; no GPS is planned for it.
+### AcroBee65 Brushed V2 with Boxer and BoxPro
+
+Back up the connected board and confirm a compatible 4.5 build and working analog OSD. Preview each preset with **View CLI**. The aircraft readback and analog goggles check are pending.
+
+| Preset | Selection |
+| --- | --- |
+| [Actual fleet rates](presets/4.5/rates/actual-fleet-rates.txt) and [Throttle mid 0.50 expo 0.35](presets/4.5/other/throttle-mid-expo.txt) | Pick **Rate profile 1 (CLI 0)** in both for the fleet training curve. |
+| [Common OSD timers](presets/4.5/osd/common-osd-timers.txt) | Apply once. Timer 2 supplies total armed time for both the layout and the disarm summary. |
+| [Analog whoop training OSD](presets/4.5/osd/analog-whoop-training.txt) | Use OSD profile 1. Select **Place Mode 2 stick overlays** when the connected build exposes both sticks. View the result in the goggles. |
+| [Post-flight statistics](presets/4.5/osd/post-flight-statistics.txt) | **Analog whoop - four training statistics** selects Timer 2, minimum cell voltage, minimum link quality and minimum RSSI dBm. |
+| [Pavo / Helion switches](presets/4.5/modes/pavo-aux1-arm.txt) | Inspect **Pavo20-Pro (no GPS Rescue)** as the Boxer reference. Merge its five active mode assignments with the factory AcroBee slots. Save a reusable AcroBee mode option once its own table has been read back and the switches verified. |
+
+The analog preset uses columns 1–28 and rows 1–11 within a 30 × 13 NTSC screen. The same area fits PAL. Voltage and warnings are visible in every profile. Other included elements are shown on profile 1. Each element has one position shared across profiles. Existing factory elements outside the preset can still overlap, so check every profile you fly. Unchecking the stick option preserves the previous stick settings. [Betaflight OSD grid](https://betaflight.com/docs/wiki/app/osd-tab)
 
 ## Validation record
 
-Status as of **2026-11-15**. Results apply to the revisions and settings described, rather than every later version of a preset.
+Status as of **2026-11-28**. Results apply to the revisions and settings described, rather than every later version of a preset.
 
 | Date | Scope | Verified result | Limits |
 | --- | --- | --- | --- |
+| 2026-11-28 | Analog training layout and compact statistics | Nine presets passed 38 app-parser scenarios. Both stick choices fit the 30 × 13 grid with a one-cell border. Checks cover element footprints, visibility flags and exactly four selected statistics. All 29 setting names used by the five AcroBee recipe pieces appear in the [NewBeeDrone 4.5.1 V2 factory image](https://drive.google.com/file/d/1_p3NoRkZ9efv0kHQTq3tD-2MuSBN1svT/view). | Offline checks. Installed build, CLI acceptance, saved aircraft settings and BoxPro rendering need bench verification. |
 | 2026-11-12 | Earlier HD fleet OSD base-layout payload on Helion 10 | All 81 commands accepted; 45 OSD fields changed. Unsaved comparison and saved/rebooted full readback matched expectations with zero unexpected differences. | CLI payload applied directly after processing with the pinned app parser. The legacy F6 option and later preset revisions were not covered by this full-payload check. |
 | 2026-11-13 | Corrected stick-overlay positions on Helion 10, F5, F6, Pavo20, Pavo20-Pro and FlyLens85 | Every saved/rebooted full aircraft readback showed exactly the two intended position changes and zero unexpected differences. | Only the two position commands were applied; this was not a full layout-preset application on all six aircraft. |
-| 2026-11-15 | All eight current presets | All 35 app-parser scenarios passed, including index hashes, command scope, option combinations, exclusive choices and rate-profile isolation. | Offline checks do not simulate firmware or establish hardware behavior. |
+| 2026-11-15 | All eight presets at that revision | All 35 app-parser scenarios passed, including index hashes, command scope, option combinations, exclusive choices and rate-profile isolation. | Offline checks do not simulate firmware or establish hardware behavior. |
 | 2026-11-15 | Optional ELRS live RSSI dBm substitution | Eight layout-option scenarios passed, covering base/legacy F6 with each exclusive control-link choice and no choice. The ELRS override changes only transmitter-power and RSSI dBm settings, retains link quality, and fits a seven-cell RSSI readout in the original power slot. | Offline validation only; aircraft application and goggles rendering remain pending. |
 | 2026-11-15 | Explicit show-PDOP layout preference | ON matches all six saved aircraft. At introduction, all four then-available layout-option combinations retained every prior setting and position, adding only the explicit PDOP preference. | Configuration and parser comparison only; no new aircraft application or goggles verification. |
 | 2026-11-15 | Optional DJI control-transmitter power cleanup | Base and legacy F6 layouts were tested with and without cleanup. Relative to base, cleanup changes only transmitter-power visibility; with the legacy layout it is a no-op because the field is already hidden. | Offline validation only; aircraft application and goggles rendering remain pending. |

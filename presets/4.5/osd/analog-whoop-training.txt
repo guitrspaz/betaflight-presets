@@ -1,0 +1,29 @@
+#$ TITLE: guitrspaz - Analog whoop training OSD
+#$ FIRMWARE_VERSION: 4.5
+#$ CATEGORY: OSD
+#$ STATUS: EXPERIMENTAL
+#$ AUTHOR: guitrspaz
+#$ KEYWORDS: guitrspaz, analog, AcroBee65, whoop, ELRS, NTSC, PAL
+#$ DESCRIPTION: For a working analog Betaflight 4.5 OSD with ELRS link quality and RSSI dBm. Use OSD profile 1. Positions fit inside a 30 x 13 NTSC grid with a one-cell border and also fit PAL.
+#$ DESCRIPTION: Places name, flight mode, control-link readings, timers, disarmed status, warnings and aircraft voltage. Uses imperial units. Apply Common OSD timers separately for the fleet timer meanings.
+#$ DESCRIPTION: Writes the shared positions of these elements. Voltage and warnings are visible in every OSD profile. The other included elements are visible in profile 1 only. Unlisted elements retain their factory settings and can overlap the new positions.
+#$ DESCRIPTION: The optional Mode 2 sticks need firmware with stick overlays. With the option unchecked, the existing stick settings are preserved.
+#$ WARNING: Back up all OSD profiles. Check the connected build, active profile, factory elements and the actual goggle view before flight. This layout awaits aircraft and goggles verification.
+#$ FORCE_OPTIONS_REVIEW: true
+
+set osd_units = IMPERIAL
+set osd_craft_name_pos = 2081
+set osd_flymode_pos = 2113
+set osd_rssi_dbm_pos = 2126
+set osd_link_quality_pos = 2134
+set osd_tim_2_pos = 2145
+set osd_tim_1_pos = 2154
+set osd_disarmed_pos = 2219
+set osd_warnings_pos = 14536
+set osd_vbat_pos = 14689
+
+#$ OPTION BEGIN (UNCHECKED): Place Mode 2 stick overlays
+    set osd_stick_overlay_radio_mode = 2
+    set osd_stick_overlay_left_pos = 2283
+    set osd_stick_overlay_right_pos = 2293
+#$ OPTION END

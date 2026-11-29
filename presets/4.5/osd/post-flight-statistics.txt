@@ -4,11 +4,12 @@
 #$ STATUS: EXPERIMENTAL
 #$ AUTHOR: guitrspaz
 #$ KEYWORDS: guitrspaz, fleet, personal
-#$ DESCRIPTION: Replaces the post-flight statistics selection and enables average cell voltage. Extracted from saved Betaflight 4.5.5 configurations.
+#$ DESCRIPTION: Replaces the post-flight statistics selection and enables average cell voltage. Includes saved Betaflight 4.5.5 fleet choices and a compact analog training choice.
 #$ DESCRIPTION: Select one statistics choice. Base statistics (selected by default) reproduces F5, F6 and FlyLens85 with mask 19156604. The Pavo20 choice adds minimum link quality with mask 19287676, also matching the saved Pavo20-Pro selection. With no choice selected, no commands are emitted.
 #$ DESCRIPTION: Pavo - add minimum RSSI dBm is an optional extension for Pavo20 and Pavo20-Pro (mask 27676284). It retains every saved Pavo statistic and adds only minimum received control-signal strength in dBm to the post-flight summary. The original Pavo20 choice remains available and unchanged.
 #$ DESCRIPTION: Helion - current statistics reproduces its saved 2026-11-13 selection exactly (mask 59129468), including minimum link quality, minimum RSSI dBm, minimum signal-to-noise ratio, Blackbox status and log number. Like the saved Helion selection, it omits the lifetime Total Flight Time field. Field availability depends on firmware features and working telemetry or logging.
 #$ DESCRIPTION: Changes only statistics selection and average cell voltage. In-flight OSD layout, warning settings, timers and other configuration remain unchanged.
+#$ DESCRIPTION: Analog whoop - four training statistics selects Timer 2, minimum battery voltage per cell, minimum link quality and minimum RSSI dBm. Pair with Common OSD timers for total armed time. Requires working ELRS telemetry for the link readings.
 #$ FORCE_OPTIONS_REVIEW: true
 
 #$ OPTION_GROUP BEGIN: (EXCLUSIVE) Post-flight statistics selection
@@ -26,6 +27,10 @@
     #$ OPTION END
     #$ OPTION BEGIN (UNCHECKED): Helion - current statistics
         set osd_stat_bitmask = 59129468
+        set osd_stat_avg_cell_value = ON
+    #$ OPTION END
+    #$ OPTION BEGIN (UNCHECKED): Analog whoop - four training statistics
+        set osd_stat_bitmask = 8519716
         set osd_stat_avg_cell_value = ON
     #$ OPTION END
 #$ OPTION_GROUP END
