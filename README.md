@@ -55,6 +55,10 @@ The switch presets are alternatives. **Leave modes unchanged is the default and 
 
 USER1 assignments are preserved without changing their names, PINIO settings or resources. Their hardware purpose must be verified separately. GPS Rescue assignments reproduce the saved switch mapping; they do not establish that Rescue is configured or flight-tested. These presets do not configure GPS, failsafe or Rescue parameters. The Pavo20-Pro snapshot predates its planned GPS installation. AUX1 is receiver channel 5, AUX2 is channel 6, and so on. Physical switch labels depend on the transmitter model.
 
+## Common Boxer radio settings
+
+Use **S1 for speaker volume** on each Boxer model as it comes up for setup. In the model’s EdgeTX **Special Functions**, choose a free slot, set the switch to **ON**, select **Volume**, choose **S1**, and enable the function. This uses the radio’s audio control and leaves all receiver channels available.
+
 ## Per-aircraft selections
 
 Approved choices as of **2026-11-15**. The pending column lists approved changes still awaiting aircraft application and goggles verification. Use a fresh backup to reconcile later changes before applying a saved preset.
