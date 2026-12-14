@@ -82,6 +82,15 @@ function checkAnalogTrainingLayout(preset, checked, cli, result) {
   assert.deepEqual(result.settings, expected);
 }
 
+const ratePresets = {
+  'rates/actual-fleet-rates.txt': { values: reference.rates, defaultSlot: 1 },
+  'other/throttle-mid-expo.txt': { values: reference.throttle, defaultSlot: 1 },
+  'rates/steady-acro-rates.txt': { values: reference.steadyRates, defaultSlot: 4 },
+  'other/steady-throttle.txt': { values: reference.steadyThrottle, defaultSlot: 4 },
+};
+for (const name of Object.keys(ratePresets)) {
+  assert(index.presets.some((entry) => entry.fullPath === 'presets/4.5/' + name), 'Missing preset: ' + name);
+}
 let scenarios = 0;
 for (const entry of index.presets) {
   const text = readFileSync(entry.fullPath, 'utf8');
@@ -93,19 +102,30 @@ for (const entry of index.presets) {
   parser.readPresetProperties(preset, lines);
   const group = preset.options.find((option) => option.isExclusive);
   const choices = selections(preset.options);
+  const name = relative('presets/4.5', entry.fullPath);
+  const ratePreset = ratePresets[name];
   if (group) assert.equal(group.childs.filter((option) => option.checked).length, 1);
+  if (ratePreset) {
+    assert.equal(preset.force_options_review, true);
+    assert.equal(preset.options.length, 1);
+    assert(group, 'Rate profile destinations must be exclusive');
+    assert.deepEqual(group.childs.map((option) => option.name),
+      [1, 2, 3, 4].map((slot) => `Rate profile ${slot} (CLI ${slot - 1})`));
+    assert.equal(group.childs.findIndex((option) => option.checked) + 1, ratePreset.defaultSlot, name);
+  }
   for (const checked of choices) {
     const cli = commands(lines, checked);
     const result = simulate(cli);
-    const name = relative('presets/4.5', entry.fullPath);
-    if (name.startsWith('rates/') || name.startsWith('other/')) {
+    if (ratePreset) {
       assert.deepEqual(result.settings, {});
       assert.equal(result.modes.size, 0);
       if (!checked.length) assert.equal(cli.length, 0, 'No profile choice must be a no-op');
       else {
         const selected = group.childs.findIndex((option) => option.name === checked[0]);
+        assert.equal(cli[0], 'rateprofile ' + selected);
+        assert.equal(cli.length, Object.keys(ratePreset.values).length + 1, name);
         assert.equal(result.selected, selected);
-        assert.deepEqual(result.profiles[selected], name.startsWith('rates/') ? reference.rates : reference.throttle);
+        assert.deepEqual(result.profiles[selected], ratePreset.values, name);
         result.profiles.forEach((profile, i) => { if (i !== selected) assert.deepEqual(profile, {}); });
       }
     } else if (name.startsWith('modes/')) {

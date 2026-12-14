@@ -27,6 +27,8 @@ Enable the source and search for `guitrspaz`. Include **EXPERIMENTAL** in the st
 | [GPS — enable Galileo](presets/4.5/gps/enable-galileo.txt) | Enables only the Galileo setting. Requires an already working, Galileo-capable UBLOX GPS with Auto Config enabled. |
 | [Actual fleet rates](presets/4.5/rates/actual-fleet-rates.txt) | Roll/pitch/yaw center sensitivity 190/190/200 degrees/second, maximum rates 720/720/630 degrees/second and expo 0.54/0.54/0.56. Existing rate caps still apply. |
 | [Throttle curve](presets/4.5/other/throttle-mid-expo.txt) | Midpoint 0.50 and expo 0.35. |
+| [Steady Acro Rates](presets/4.5/rates/steady-acro-rates.txt) | Actual rates with softer roll and pitch through mid-stick and a 720°/s maximum. Defaults to rate profile 4. |
+| [Steady Throttle](presets/4.5/other/steady-throttle.txt) | Midpoint 0.40 and expo 0.55. Defaults to rate profile 4. |
 | [Pavo / Helion switches](presets/4.5/modes/pavo-aux1-arm.txt) | Choose Helion-10, Pavo20 or Pavo20-Pro to restore its saved mode table. AUX1 arm, AUX2 Angle, AUX3 prearm/turtle, AUX5 beeper; includes existing Rescue and USER1 assignments where present. Default leaves modes unchanged. |
 | [DJI switches](presets/4.5/modes/dji-aux4-arm.txt) | Choose Evoque F5, Evoque F6 or FlyLens85 to restore its saved mode table. AUX4 arm, AUX1 Angle, AUX2 prearm/turtle, AUX5 beeper; includes existing Rescue and USER1 assignments where present. Default leaves modes unchanged. |
 
@@ -40,7 +42,7 @@ The base, original Pavo20 and Helion statistics choices reproduce the saved sele
 
 The timer preset reproduces the definitions shared by all six saved aircraft configurations from 2026-11-13. Apply it separately from the layout when those timer meanings are desired. Timer 1 includes ground time; its alarm is based on power-on time. Timer 2 pauses while disarmed and resumes when rearmed. Both timers reset when the flight controller restarts.
 
-Rates and throttle each offer destination profiles 1–4 and activate the selected profile. Profile 1 is the default. Select exactly one profile in each preset, using the same profile for both when they should work together.
+Rates and throttle each offer destination profiles 1–4 and activate the selected rate profile. The original fleet presets default to 1 and the [Steady pair](#steady-for-pavo20-pro-ii-and-meteor75-pro-ii-o4) defaults to 4. Select the same destination for both parts of a pair. Neither preset selects a PID profile.
 
 The switch presets are alternatives. **Leave modes unchanged is the default and emits no commands.** Select exactly one matching aircraft to replace all 20 mode ranges with its saved table from 2026-11-13, including empty slots. These choices restore a snapshot; they do not merge with newer assignments. Reconcile later mode changes with a fresh backup before applying.
 
@@ -74,9 +76,29 @@ Use the common base HD layout for all six aircraft below, with Legacy F6 display
 | Evoque F6 | DJI switches → Evoque F6 (GPS Rescue + USER1) | DJI control - hide transmitter power | Base statistics (F5, F6, FlyLens85) | DJI transmitter-power cleanup |
 | FlyLens85 | DJI switches → FlyLens85 (no GPS Rescue or USER1) | DJI control - hide transmitter power | Base statistics (F5, F6, FlyLens85) | DJI transmitter-power cleanup |
 
-All six saved aircraft already match Common OSD timers and have show-PDOP enabled. Their corrected Mode 2 stick positions were saved and read back on 2026-11-13. Actual fleet rates and Throttle curve can be selected separately; the saved fleet uses profile 1 (CLI 0), and both presets should target the same intended profile.
+All six saved aircraft already match Common OSD timers and have show-PDOP enabled. Their corrected Mode 2 stick positions were saved and read back on 2026-11-13. Those November snapshots use the original fleet rates and throttle curve in profile 1 (CLI 0).
 
 Galileo is already ON in the saved Helion, F5, F6 and Pavo20 configurations. FlyLens85 was changed to ON and its saved FC setting verified on 2026-11-15; module acceptance and outdoor improvement remain unverified. The Pavo20-Pro snapshot has GPS disabled and no Rescue switch assignment. Revisit its recipe after GPS installation and configuration, using a fresh backup.
+
+### Steady for Pavo20 Pro II and Meteor75 Pro II O4
+
+**Experimental · Betaflight 4.5.5 · USB verified on both aircraft · Flight testing pending**
+
+Steady keeps the same Acro stick commands across these two aircraft. At half stick, roll and pitch request about 126°/s instead of the fleet curve’s 160°/s. The last 10% of travel rises from about 479°/s to 720°/s. Existing rate caps still apply. Throttle can come on earlier, especially compared with the Meteor’s previous 0.30/0.45 curve. Hover position can differ between aircraft and batteries.
+
+| Axis | Actual center sensitivity | Maximum rate | Expo |
+| --- | ---: | ---: | ---: |
+| Roll and pitch | 190 | 720°/s | 0.82 |
+| Yaw | 200 | 630°/s | 0.56 |
+
+**Reproduce the verified setup**
+
+1. Remove the props and [back up the aircraft](#apply-and-verify). Record both active profile numbers. The two verified aircraft started with PID and rate profiles 1 and had both slots 4 available. Check those slots before overwriting them.
+2. In **PID Tuning**, copy this aircraft’s working PID profile to PID profile 4 and its working rate profile to rate profile 4. Keep each aircraft’s own gains, filters, feedforward and motor settings. Select both copies and name them **Steady**. Set the Angle limit to **45°** on PID profile 4. This limit applies in Angle mode and leaves Acro rotation rates unrestricted by tilt.
+3. In **Presets**, apply **Steady Acro Rates** and **Steady Throttle** to **Rate profile 4 (CLI 3)**. Check **View CLI** for each before saving. The presets write only the axis rates and throttle curve respectively. Profile names, the Angle limit, PID tuning, rate caps, throttle limits and Boxer settings are separate.
+4. Save and reconnect. Verify **PID 4 / Rate 4**, the table above and throttle mid/expo **0.40/0.55**. Compare the copied PID gains and filters with this aircraft’s original profile. Check receiver channels and modes before flight.
+
+**Return to the previous setup** by selecting both PID profile 1 and rate profile 1 on these aircraft, saving and checking the selections after reconnecting. If you started elsewhere, use the pair you recorded. This leaves Steady in slot 4. Restore the backup to recover any overwritten slot contents.
 
 ### AcroBee65 Brushed V2 with Boxer and BoxPro
 
@@ -94,10 +116,11 @@ The analog preset uses columns 1–28 and rows 1–11 within a 30 × 13 NTSC scr
 
 ## Validation record
 
-Status as of **2026-11-28**. Results apply to the revisions and settings described, rather than every later version of a preset.
+Status as of **2026-12-14**. Results apply to the revisions and settings described.
 
 | Date | Scope | Verified result | Limits |
 | --- | --- | --- | --- |
+| 2026-12-14 | Steady Acro Rates and Steady Throttle | All 11 presets passed 48 parser scenarios. Both Steady presets default to rate profile 4. Parsed settings match the saved profile 4 values on the Pavo20 Pro II and Meteor75 Pro II O4. Each kept its own PID tune and original profile pair. | Settings were saved directly and verified after reboot. Testing the packaged presets in the app and testing in flight remain pending. |
 | 2026-11-28 | Analog training layout and compact statistics | Nine presets passed 38 app-parser scenarios. Both stick choices fit the 30 × 13 grid with a one-cell border. Checks cover element footprints, visibility flags and exactly four selected statistics. All 29 setting names used by the five AcroBee recipe pieces appear in the [NewBeeDrone 4.5.1 V2 factory image](https://drive.google.com/file/d/1_p3NoRkZ9efv0kHQTq3tD-2MuSBN1svT/view). | Offline checks. Installed build, CLI acceptance, saved aircraft settings and BoxPro rendering need bench verification. |
 | 2026-11-12 | Earlier HD fleet OSD base-layout payload on Helion 10 | All 81 commands accepted; 45 OSD fields changed. Unsaved comparison and saved/rebooted full readback matched expectations with zero unexpected differences. | CLI payload applied directly after processing with the pinned app parser. The legacy F6 option and later preset revisions were not covered by this full-payload check. |
 | 2026-11-13 | Corrected stick-overlay positions on Helion 10, F5, F6, Pavo20, Pavo20-Pro and FlyLens85 | Every saved/rebooted full aircraft readback showed exactly the two intended position changes and zero unexpected differences. | Only the two position commands were applied; this was not a full layout-preset application on all six aircraft. |

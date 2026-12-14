@@ -146,16 +146,23 @@
       "guitrspaz"
     ],
     "keywords": [
+      "acro",
       "AcroBee65",
       "analog",
       "ELRS",
+      "expo",
       "fleet",
       "Galileo",
       "GPS",
       "guitrspaz",
+      "meteor75",
       "NTSC",
       "PAL",
+      "pavo20",
       "personal",
+      "rates",
+      "steady",
+      "throttle",
       "timers",
       "whoop"
     ]
@@ -293,6 +300,27 @@
       "priority": 0
     },
     {
+      "fullPath": "presets/4.5/other/steady-throttle.txt",
+      "hash": "4f01eb2aba7c25a5ba32e0d5bea6984072cb92bc209364335a7bc150aa9d800d",
+      "title": "guitrspaz - Steady Throttle",
+      "firmware_version": [
+        "4.5"
+      ],
+      "category": "OTHER",
+      "status": "EXPERIMENTAL",
+      "author": "guitrspaz",
+      "keywords": [
+        "guitrspaz",
+        "steady",
+        "throttle",
+        "expo",
+        "pavo20",
+        "meteor75"
+      ],
+      "force_options_review": true,
+      "priority": 0
+    },
+    {
       "fullPath": "presets/4.5/other/throttle-mid-expo.txt",
       "hash": "262762d2574136f182f548910cc2481755b8aded726d9ca74851bdc359ada91e",
       "title": "guitrspaz - Throttle mid 0.50 expo 0.35",
@@ -324,6 +352,27 @@
         "guitrspaz",
         "fleet",
         "personal"
+      ],
+      "force_options_review": true,
+      "priority": 10000
+    },
+    {
+      "fullPath": "presets/4.5/rates/steady-acro-rates.txt",
+      "hash": "fe52c35f12d2ebad491aed530b281945afdd5741cb21f9647bd6d963ed4caf10",
+      "title": "guitrspaz - Steady Acro Rates",
+      "firmware_version": [
+        "4.5"
+      ],
+      "category": "RATES",
+      "status": "EXPERIMENTAL",
+      "author": "guitrspaz",
+      "keywords": [
+        "guitrspaz",
+        "steady",
+        "acro",
+        "rates",
+        "pavo20",
+        "meteor75"
       ],
       "force_options_review": true,
       "priority": 10000

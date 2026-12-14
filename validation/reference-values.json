@@ -184,6 +184,22 @@
     "thr_mid": "50",
     "thr_expo": "35"
   },
+  "steadyRates": {
+    "rates_type": "ACTUAL",
+    "roll_rc_rate": "19",
+    "pitch_rc_rate": "19",
+    "yaw_rc_rate": "20",
+    "roll_expo": "82",
+    "pitch_expo": "82",
+    "yaw_expo": "56",
+    "roll_srate": "72",
+    "pitch_srate": "72",
+    "yaw_srate": "63"
+  },
+  "steadyThrottle": {
+    "thr_mid": "40",
+    "thr_expo": "55"
+  },
   "modes": {
     "pavo-aux1-arm": {
       "Helion-10 (GPS Rescue + USER1)": [

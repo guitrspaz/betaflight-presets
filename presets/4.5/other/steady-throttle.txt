@@ -1,0 +1,34 @@
+#$ TITLE: guitrspaz - Steady Throttle
+#$ FIRMWARE_VERSION: 4.5
+#$ CATEGORY: OTHER
+#$ STATUS: EXPERIMENTAL
+#$ AUTHOR: guitrspaz
+#$ KEYWORDS: guitrspaz, steady, throttle, expo, pavo20, meteor75
+#$ DESCRIPTION: Sets throttle midpoint to 0.40 and expo to 0.55. Axis rates, throttle limits and PID settings stay unchanged.
+#$ DESCRIPTION: Select one destination rate profile. Applying activates that profile (default 4). Use the same slot for both Steady presets. Profile names stay unchanged.
+#$ DESCRIPTION: Settings verified by USB on Pavo20 Pro II and Meteor75 Pro II O4 running Betaflight 4.5.5. Flight testing pending.
+#$ WARNING: Early throttle can be stronger than on the previous curve. Hover position varies by aircraft and battery.
+#$ FORCE_OPTIONS_REVIEW: true
+
+#$ OPTION_GROUP BEGIN: (EXCLUSIVE) Destination rate profile
+    #$ OPTION BEGIN (UNCHECKED): Rate profile 1 (CLI 0)
+        rateprofile 0
+        set thr_mid = 40
+        set thr_expo = 55
+    #$ OPTION END
+    #$ OPTION BEGIN (UNCHECKED): Rate profile 2 (CLI 1)
+        rateprofile 1
+        set thr_mid = 40
+        set thr_expo = 55
+    #$ OPTION END
+    #$ OPTION BEGIN (UNCHECKED): Rate profile 3 (CLI 2)
+        rateprofile 2
+        set thr_mid = 40
+        set thr_expo = 55
+    #$ OPTION END
+    #$ OPTION BEGIN (CHECKED): Rate profile 4 (CLI 3)
+        rateprofile 3
+        set thr_mid = 40
+        set thr_expo = 55
+    #$ OPTION END
+#$ OPTION_GROUP END
